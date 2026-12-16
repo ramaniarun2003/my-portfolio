@@ -97,7 +97,7 @@ export default function App() {
         <Brand />
         <nav className="console__links" aria-label="Links">
           <a href={CAPSTONE_PATH}>Capstone write-up</a>
-          <a href={RESUME_URL}>Résumé</a>
+          <a href={RESUME_URL} target="_blank" rel="noopener">Résumé</a>
           <a href={GITHUB_URL}>GitHub</a>
           <a href={`mailto:${EMAIL}`}>Email</a>
         </nav>
