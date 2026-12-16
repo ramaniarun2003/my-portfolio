@@ -31,3 +31,6 @@ deploy.env
 
 # Design reference, kept locally only
 design-handoff/
+
+# Local backups of the live site
+backup-live-*/

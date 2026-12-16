@@ -32,7 +32,7 @@ npm run preview   # serves dist/ at http://localhost:4173
 - `design-handoff/`: the design reference. Not part of the build.
 - `vite.config.js`: the page list and the head tags every page shares.
 - `src/lib/hologram.js`: the hologram and signal lab drawing engine.
-- `public/`: images, favicon, share images, `resume.pdf`, `robots.txt`, `sitemap.xml`.
+- `public/`: images, favicon, share images, `robots.txt`, `sitemap.xml`.
 
 ## Deploy
 
