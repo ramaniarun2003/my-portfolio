@@ -1,0 +1,106 @@
+/* Design tokens for the hologram portfolio.
+   Everything visual on the site should come from these variables. */
+:root {
+  /* Surfaces */
+  --bg-0: #02060b;            /* page edge, darkest */
+  --bg-1: #04111b;            /* mid background */
+  --bg-2: #0b2638;            /* glow behind the hologram */
+  --bg-case: #030c14;         /* case study page */
+  --bg-header: rgba(3, 12, 20, 0.92);
+  --bg-case-glow: #0a2030;    /* glow at the top of the case study page */
+  --bg-figure: #ffffff;       /* mat behind case study figures */
+
+  /* Text */
+  --ink-strong: #ffffff;      /* headings, key lines */
+  --ink: #dff6ff;             /* default text on the console */
+  --ink-prose: #d3e9f1;       /* long-form reading text */
+  --ink-soft: #c2e3ee;        /* panel body text */
+  --ink-muted: #a9cfdc;       /* labels, captions */
+
+  /* Signal colors. Amber always means hardware or EE. Blue always means software or CS.
+     White means the place where the two meet. */
+  --ee: #ffc46b;
+  --cs: #4fd8ff;
+  --ice: #bfeeff;
+  --bridge: #ffffff;
+  --on-accent: #02141c;       /* text on a filled blue button */
+
+  /* Lines and glow */
+  --line: rgba(191, 238, 255, 0.3);
+  --line-soft: rgba(191, 238, 255, 0.22);
+  --scanline: rgba(160, 230, 255, 0.028);
+  --glow-text: 0 0 28px rgba(120, 220, 255, 0.5);
+  --glow-hero: 0 0 30px rgba(120, 220, 255, 0.4);
+
+  /* Type. One family everywhere. Caveat is used only for the handwriting sample. */
+  --font: 'TASA Orbiter', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --text-label-sm: 11px;      /* uppercase labels on the home console */
+  --text-label: 12px;         /* uppercase labels, button text on the console */
+  --track-label: 0.16em;
+  --text-note: 13px;          /* signal lab caption, console brand */
+  --text-small: 14px;
+  --text-panel-body: 14px;    /* panel paragraphs, entry descriptions, intro blurb */
+  --text-intro: 15px;         /* the two lines under the name */
+  --text-fact: 15px;          /* fact values, the ProofPad verdict */
+  --text-body: 16px;
+  --text-item: 16px;          /* project entry titles */
+  --text-prose: 18px;
+  --text-lead: 22px;
+  --text-panel-title-long: 24px;
+  --text-panel-title: 28px;
+  --text-quote: 28px;         /* case study subtitle and pull quote */
+  --text-h2: 30px;
+  --text-hand: 30px;          /* handwriting sample */
+  --text-name: clamp(28px, 2.5vw, 38px);
+  --text-hero: clamp(52px, 7vw, 96px);
+
+  --weight-regular: 400;      /* big headings are regular weight, never bold */
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing. Named by pixel value. */
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --space-72: 72px;
+
+  /* Layout */
+  --pad-page: 40px;
+  --pad-case: 32px;
+  --max-case: 1160px;
+  --max-prose: 720px;
+  --notch: 10px;              /* clipped corner on filled buttons */
+  --tap: 44px;                /* minimum touch target */
+  --lab-plot-max: 340px;      /* tallest the signal lab plot may stretch */
+}
+
+@media (max-width: 720px) {
+  :root { --pad-page: 20px; --pad-case: 20px; }
+}
+
+/* Large monitors: type on the home console steps up with the wider columns. */
+@media (min-width: 1600px) {
+  :root {
+    --text-name: 46px;
+    --text-intro: 17px;
+    --text-panel-body: 15px;
+    --text-fact: 15px;
+    --text-item: 17px;
+    --lab-plot-max: 490px;
+  }
+}
+

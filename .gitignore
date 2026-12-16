@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 
 deploy.env
+
+# Environment files
+.env
+.env.*
+
+# Design reference, kept locally only
+design-handoff/

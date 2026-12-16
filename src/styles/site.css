@@ -1,0 +1,318 @@
+/* Site styles for the hologram portfolio. Requires tokens.css.
+   Ported from design-handoff/styles/site.css with every color, font size, and
+   spacing value pointed at a token. Computed values are unchanged. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { color: var(--ink-strong); }
+button, input { font: inherit; }
+:focus-visible { outline: 2px solid var(--ink-strong); outline-offset: 3px; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+
+/* ---------- Shared pieces ---------- */
+
+.label {
+  font-size: var(--text-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.label--ee { color: var(--ee); }
+.label--cs { color: var(--cs); }
+.label--ice { color: var(--ice); }
+.label--bridge { color: var(--bridge); }
+
+.ee { color: var(--ee); }
+.cs { color: var(--cs); }
+.muted { color: var(--ink-muted); }
+
+.brand {
+  display: flex; align-items: center; gap: var(--space-12);
+  padding: var(--space-12) 0;
+  font-weight: var(--weight-medium);
+  font-size: var(--text-small);
+  letter-spacing: 0.24em;
+  color: var(--ink-strong);
+}
+
+.textlink {
+  display: inline-block;
+  padding: var(--space-12) 0;                 /* keeps the tap target tall enough */
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cs);
+}
+
+.btn {
+  display: inline-flex; align-items: center;
+  min-height: 48px; padding: 0 var(--space-24);
+  border: 0; cursor: pointer;
+  background: var(--cs); color: var(--on-accent);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-small);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%, 0 var(--notch));
+}
+.btn:hover { color: var(--on-accent); filter: brightness(1.1); }
+
+/* A hairline with a short bright segment at its start. Opens every panel. */
+.rule { display: flex; align-items: center; }
+.rule::before { content: ""; width: 56px; height: 3px; background: var(--tone, var(--ice)); }
+.rule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+[data-tone="ee"] { --tone: var(--ee); }
+[data-tone="cs"] { --tone: var(--cs); }
+[data-tone="bridge"] { --tone: var(--bridge); }
+[data-tone="ice"] { --tone: var(--ice); }
+
+/* ---------- Home: the hologram console ---------- */
+
+.console {
+  position: relative; overflow: hidden;
+  height: 100vh; min-height: 660px;      /* the whole console fits one screen on desktop */
+  display: flex; flex-direction: column;
+  background: radial-gradient(ellipse at 50% 42%, var(--bg-2) 0%, var(--bg-1) 46%, var(--bg-0) 100%);
+}
+.console__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.console__scanlines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 3px);
+}
+.console__header, .console__main, .rail { position: relative; z-index: 2; }
+
+/* The console sets its small type one step down from the case study page. */
+.console .brand { font-size: var(--text-note); }
+.console .label, .console .textlink { font-size: var(--text-label-sm); letter-spacing: var(--track-label); }
+.console .textlink { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; }   /* keeps the tap target tall enough at the smaller size */
+.console .btn { min-height: var(--tap); padding: 0 var(--space-20); font-size: var(--text-label); }
+
+.console__header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4) var(--space-24);
+  padding: var(--space-14) var(--pad-page) 0;
+}
+.console__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-26); }
+.console__links a {
+  padding: var(--space-14) 0;
+  font-size: var(--text-label-sm); letter-spacing: var(--track-label); text-transform: uppercase;
+}
+
+.console__main {
+  flex: 1; min-height: 0;
+  display: flex; flex-wrap: nowrap; align-items: stretch;   /* one row, so columns share the screen height */
+  gap: var(--space-28);
+  padding: var(--space-12) var(--pad-page) var(--space-16);
+}
+
+.intro {
+  flex: 1 1 240px; max-width: 280px; min-width: 0;
+  display: flex; flex-direction: column; gap: var(--space-10);
+  padding-top: var(--space-20);
+}
+.intro__name {
+  margin: 0;
+  font-weight: var(--weight-regular);
+  font-size: var(--text-name); line-height: 1.02;
+  color: var(--ink-strong); text-shadow: var(--glow-text);
+}
+.intro__line { margin: 0; font-size: var(--text-intro); line-height: 1.35; color: var(--ink-strong); }
+.intro__about { margin: 0; font-size: var(--text-panel-body); line-height: 1.5; color: var(--ink-muted); }
+
+/* The lab takes whatever height the intro text leaves, and its plot stretches to fill it. */
+.lab {
+  flex: 1; min-height: 0; margin-top: var(--space-18);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-6);
+}
+.lab__plot {
+  display: block; width: 100%;
+  flex: 1 1 0; min-height: 84px; max-height: var(--lab-plot-max);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.lab__controls { display: flex; gap: var(--space-20); }
+.lab__controls label { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lab__controls input[type="range"] { width: 100%; height: var(--tap); margin: 0; accent-color: var(--ee); }
+.lab__note { margin: 0; font-size: var(--text-note); line-height: 1.45; color: var(--ink-muted); }
+
+/* The stage is an empty box. The hologram is drawn on the canvas behind it,
+   centered on this box, and the box takes the pointer events. */
+.stage {
+  flex: 3 1 380px; min-width: 0; min-height: 0;
+  cursor: grab; touch-action: pan-y; user-select: none;
+}
+.stage.is-hot { cursor: pointer; }
+.stage.is-dragging { cursor: grabbing; }
+
+.panels {
+  flex: 1 1 280px; max-width: 340px; min-width: 0; min-height: 0;
+  padding-top: var(--space-20);
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+}
+.panel { display: flex; flex-direction: column; gap: var(--space-12); animation: unfold 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.panel__title {
+  margin: 0;
+  font-weight: var(--weight-regular);
+  font-size: var(--text-panel-title); line-height: 1.05;
+  color: var(--ink-strong);
+}
+.panel__title--long { font-size: var(--text-panel-title-long); line-height: 1.1; }
+.panel p { margin: 0; font-size: var(--text-panel-body); line-height: 1.5; color: var(--ink-soft); }
+.panel .btn, .panel .textlink { align-self: flex-start; }
+
+/* Project lists (Hardware, Software): every entry has the same shape. A top line,
+   a head row with the title on the left and its link or tag on the right, then
+   one description paragraph. */
+.panel--list { gap: 0; }
+.panel--list > .label { margin-top: var(--space-12); }
+.panel--list .panel__title { margin: var(--space-10) 0 var(--space-14); }
+.item { border-top: 1px solid var(--line-soft); padding-bottom: var(--space-8); }
+.item__head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-12);
+  min-height: var(--tap);
+}
+.item__title { margin: 0; min-width: 0; font-weight: var(--weight-medium); font-size: var(--text-item); line-height: 1.25; color: var(--ink-strong); }
+.item__head .label, .item__head .textlink { flex: none; white-space: nowrap; }
+.item p { margin: 0; }
+
+.fact__value { font-size: var(--text-fact); color: var(--ink-strong); }
+
+.sample { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-6) 0; }
+.sample__row { display: flex; align-items: baseline; gap: var(--space-14); animation: appear 0.5s both; }
+.sample__row:nth-child(1) { animation-delay: 0.25s; }
+.sample__row:nth-child(2) { animation-delay: 0.95s; }
+.sample__row .label { flex: 0 0 112px; }
+.sample__hand { font-family: var(--font-hand); font-size: var(--text-hand); line-height: 1; color: var(--ee); }
+.sample__verdict { font-size: var(--text-fact); color: var(--ink-strong); }
+
+.rail { display: flex; flex-wrap: wrap; padding: 0 var(--pad-page) var(--space-12); }
+.rail__stop {
+  position: relative;
+  flex: 1 1 120px; min-height: 48px;
+  padding: var(--space-14) var(--space-8) 0 0;
+  background: transparent; border: 0; border-top: 1px solid var(--line);
+  text-align: left; cursor: pointer;
+  color: var(--ink-muted);
+  font-size: var(--text-label-sm); letter-spacing: var(--track-label); text-transform: uppercase;
+}
+.rail__stop::before {
+  content: ""; position: absolute; top: -5px; left: 0;
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid var(--tone, var(--ice)); background: var(--bg-0);
+}
+.rail__stop:hover { color: var(--ink-strong); }
+.rail__stop[aria-pressed="true"] { color: var(--ink-strong); }
+.rail__stop[aria-pressed="true"]::before { background: var(--tone, var(--ice)); box-shadow: 0 0 14px var(--tone, var(--ice)); }
+
+@keyframes unfold {
+  from { opacity: 0; transform: translateX(16px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Large monitors: the text columns grow so they keep pace with the hologram.
+   The larger type sizes for this width are set in tokens.css. */
+@media (min-width: 1600px) {
+  .intro { max-width: 340px; }
+  .panels { max-width: 400px; }
+}
+
+/* Short desktop windows: drop the lab caption so nothing crowds the rail. */
+@media (min-width: 1081px) and (max-height: 760px) {
+  .lab__note { display: none; }
+  .panels { padding-top: var(--space-16); }
+}
+
+/* Below this width the three columns no longer fit side by side, so the page stacks and scrolls. */
+@media (max-width: 1080px) {
+  .console { height: auto; min-height: 100vh; }
+  .console__main { flex-wrap: wrap; }
+  .intro, .panels { flex-basis: 100%; max-width: none; }
+  .panels { overflow: visible; }
+  .stage { min-height: 460px; order: -1; }   /* hologram first on small screens */
+  .lab { flex: none; }
+  .lab__plot { flex: none; height: 110px; }
+}
+
+/* ---------- Case study page ---------- */
+
+.case {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, var(--bg-case-glow) 0%, var(--bg-1) 38%, var(--bg-case) 100%);
+  color: var(--ink-prose);
+  font-size: var(--text-prose); line-height: 1.7;
+}
+.case__header {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg-header); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.case__bar, .case__top, .case__body, .case__footer > div {
+  max-width: var(--max-case); margin: 0 auto;
+  padding-left: var(--pad-case); padding-right: var(--pad-case);
+}
+.case__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-32); padding-top: var(--space-10); padding-bottom: var(--space-10); }
+.case__nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-26); }
+.case__nav a { padding: var(--space-14) 0; font-size: var(--text-label); letter-spacing: var(--track-label); text-transform: uppercase; }
+
+.case__top { padding-top: var(--space-72); padding-bottom: var(--space-40); }
+.case__title {
+  margin: var(--space-12) 0 0;
+  font-weight: var(--weight-regular);
+  font-size: var(--text-hero); line-height: 1;
+  color: var(--ink-strong); text-shadow: var(--glow-hero);
+}
+.case__subtitle { margin: var(--space-20) 0 0; max-width: 30ch; font-size: var(--text-quote); line-height: 1.25; color: var(--ink-strong); }
+.case__byline { margin: var(--space-20) 0 0; font-size: var(--text-body); color: var(--ink-muted); }
+.case__action { margin: var(--space-32) 0 0; }   /* 404 page button */
+
+.case__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-40) var(--space-72); padding-bottom: var(--space-72); }
+
+.prose { flex: 999 1 560px; min-width: 0; max-width: var(--max-prose); }
+.prose p { margin: 0 0 var(--space-18); }
+.prose .lead { font-size: var(--text-lead); line-height: 1.55; color: var(--ink-strong); margin-bottom: 0; }
+.prose h2 {
+  margin: var(--space-64) 0 var(--space-12);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-h2); line-height: 1.2;
+  color: var(--ink-strong);
+}
+.prose strong { font-weight: var(--weight-semibold); color: var(--ink-strong); }
+.prose figure { margin: var(--space-32) 0; }
+.prose figure img { display: block; width: 100%; height: auto; padding: var(--space-16); background: var(--bg-figure); border-radius: 4px; }
+.prose figcaption { margin-top: var(--space-10); font-size: var(--text-small); line-height: 1.5; color: var(--ink-muted); }
+.prose blockquote {
+  margin: 0 0 var(--space-18); padding: var(--space-24) 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: var(--text-quote); line-height: 1.35; color: var(--ink-strong);
+}
+
+.facts { flex: 1 1 260px; min-width: 0; max-width: 320px; font-size: var(--text-body); line-height: 1.55; }
+.facts dl { margin: 0; border-bottom: 1px solid var(--line); }
+.facts dt { padding-top: var(--space-16); border-top: 1px solid var(--line); }
+.facts dd { margin: 0; padding-bottom: var(--space-16); color: var(--ink-strong); }
+.facts .btn { margin-top: var(--space-20); }
+
+.case__footer { border-top: 1px solid var(--line-soft); }
+.case__mail { display: inline-block; padding: var(--space-12) 0; color: var(--ink-strong); }
+.case__footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--space-24); padding-top: var(--space-20); padding-bottom: var(--space-20); font-size: var(--text-small); color: var(--ink-muted); }
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .panel, .sample__row { animation: none; }
+}
