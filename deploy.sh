@@ -27,14 +27,16 @@ echo "==> Building production bundle"
 npm run build
 
 echo "==> Syncing dist/ to s3://${S3_BUCKET}"
-aws s3 sync dist/ "s3://${S3_BUCKET}" --delete --exclude "*.DS_Store" --exclude "capstone"
+aws s3 sync dist/ "s3://${S3_BUCKET}" --delete --exclude "*.DS_Store" --exclude "capstone" --exclude "gravity-cats"
 
 # The bucket is private behind CloudFront, so a request for /capstone looks for
-# an object with exactly that key. Upload the page a second time without the
+# an object with exactly that key. Upload each page a second time without the
 # .html extension so the clean URL works on direct load and refresh.
-echo "==> Publishing clean URL /capstone"
-aws s3 cp dist/capstone.html "s3://${S3_BUCKET}/capstone" \
-  --content-type "text/html; charset=utf-8"
+for page in capstone gravity-cats; do
+  echo "==> Publishing clean URL /${page}"
+  aws s3 cp "dist/${page}.html" "s3://${S3_BUCKET}/${page}" \
+    --content-type "text/html; charset=utf-8"
+done
 
 if [[ -n "${CLOUDFRONT_DISTRIBUTION_ID}" ]]; then
   echo "==> Invalidating CloudFront cache (${CLOUDFRONT_DISTRIBUTION_ID})"

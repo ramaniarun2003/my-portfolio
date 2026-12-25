@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Brand from './components/Brand.jsx';
 import HologramCanvas from './components/HologramCanvas.jsx';
 import SignalLab from './components/SignalLab.jsx';
-import { CAPSTONE_PATH, EMAIL, GITHUB_URL, RESUME_URL } from './data/site';
+import {
+  CAPSTONE_PATH, EMAIL, GITHUB_URL, GRAVITY_CATS_GAME, GRAVITY_CATS_PATH, GRAVITY_CATS_REPO, RESUME_URL,
+} from './data/site';
 
 // The seven sections. "About" is the default view and has no node on the hologram.
 // ring: which orbit the node rides. angle: where it starts on that orbit, in radians.
@@ -169,6 +171,25 @@ export default function App() {
             <div className="rule" aria-hidden="true" />
             <div className="label label--cs">Computer Science</div>
             <h2 className="panel__title">Software</h2>
+            {/* Gravity Cats has its own page, so its entry carries a picture and two links. */}
+            <div className="item item--feature">
+              <div className="item__head">
+                <h3 className="item__title" id="gravity-cats-title">Gravity Cats</h3>
+                <a className="textlink" id="gravity-cats-link" href={GRAVITY_CATS_PATH} aria-labelledby="gravity-cats-link gravity-cats-title">Read the write-up</a>
+              </div>
+              <div className="item__feature">
+                <a className="item__shot" href={GRAVITY_CATS_PATH} tabIndex={-1} aria-hidden="true">
+                  <img src="/img/gravity-cats/gravity-cats-thumb.jpg" width="320" height="320" alt="" />
+                </a>
+                <div>
+                  <p>A browser game where you place a cat, tip the box, and merge the cats that match.</p>
+                  <div className="item__links">
+                    <a className="textlink" id="gravity-cats-play" href={GRAVITY_CATS_GAME} target="_blank" rel="noopener" aria-labelledby="gravity-cats-play gravity-cats-title">Play</a>
+                    <a className="textlink" id="gravity-cats-code" href={GRAVITY_CATS_REPO} aria-labelledby="gravity-cats-code gravity-cats-title">View code</a>
+                  </div>
+                </div>
+              </div>
+            </div>
             {SOFTWARE.map((entry) => (
               <div className="item" key={entry.id}>
                 <div className="item__head">

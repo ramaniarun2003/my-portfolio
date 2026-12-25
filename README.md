@@ -7,17 +7,19 @@ page is its own HTML file.
 | --- | --- |
 | `/` | `index.html` |
 | `/capstone` | `capstone.html` |
+| `/gravity-cats` | `gravity-cats.html` |
 | not found | `404.html` |
 
 The home page is the hologram console (`src/App.jsx`). Its sections open as
 panels and have deep links such as `/#software`. `/capstone` is the ProofPad
-case study. Each page has its own entry file in `src/`.
+case study and `/gravity-cats` is the Gravity Cats write-up, which can load the
+game from GitHub Pages in a frame. Each page has its own entry file in `src/`.
 
 ## Develop
 
 ```
 npm install
-npm run dev       # http://localhost:5173 and http://localhost:5173/capstone
+npm run dev       # http://localhost:5173, /capstone and /gravity-cats
 npm run lint
 npm run build     # output in dist/
 npm run preview   # serves dist/ at http://localhost:4173
@@ -40,8 +42,9 @@ npm run preview   # serves dist/ at http://localhost:4173
 `deploy.env.example` to `deploy.env` first.
 
 The bucket is private behind CloudFront, so clean URLs need an object with the
-same key. The script uploads `capstone.html` a second time as `capstone` with an
-HTML content type, which makes `/capstone` work on direct load and refresh.
+same key. The script uploads `capstone.html` and `gravity-cats.html` a second
+time without the extension, with an HTML content type, which makes `/capstone`
+and `/gravity-cats` work on direct load and refresh.
 
 ### One-time CloudFront setting for the 404 page
 
@@ -55,4 +58,4 @@ A private S3 origin answers 403 for missing objects, which is why both codes
 need the rule.
 
 If the site URL changes, update it in `index.html`, `capstone.html`,
-`public/robots.txt` and `public/sitemap.xml`.
+`gravity-cats.html`, `public/robots.txt` and `public/sitemap.xml`.
