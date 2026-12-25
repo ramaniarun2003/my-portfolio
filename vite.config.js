@@ -21,14 +21,14 @@ const sharedHead = () => ({
   transformIndexHtml: (html) => html.replace('<!--shared-head-->', SHARED_HEAD.trim()),
 })
 
-// Three static pages, no client router: /, /capstone and the 404 page.
+// Four static pages, no client router: /, /capstone, /gravity-cats and the 404 page.
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), sharedHead()],
   appType: 'mpa',
   build: {
     rollupOptions: {
-      input: { main: 'index.html', capstone: 'capstone.html', notfound: '404.html' },
+      input: { main: 'index.html', capstone: 'capstone.html', gravityCats: 'gravity-cats.html', notfound: '404.html' },
     },
   },
 })
